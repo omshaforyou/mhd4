@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menstrual Hygiene Day Quiz - Millionaire Edition</title>
+    <style>
+        :root {
+            --bg-color: #070314;
+            --card-bg: rgba(12, 7, 33, 0.9);
+            --accent-color: #ff4a75;
+            --accent-glow: rgba(255, 74, 117, 0.4);
+            --gold-color: #ffd700;
+            --gold-glow: rgba(255, 215, 0, 0.3);
+            --text-color: #f5ebf0;
+            --red-house: #ff4444;
+            --blue-house: #33b5e5;
+            --green-house: #00c851;
+            --yellow-house: #ffbb33;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            height: 96vh;
+            justify-content: space-between;
+            overflow: hidden;
+            position: relative;
+            transition: background 0.3s ease;
+        }
+
+        #bg-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(7, 3, 20, 0.5);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(145deg, #160d29, #0a0418);
+            padding: 10px 25px;
+            border-radius: 30px;
+            border: 2px solid #2d1854;
+            border-bottom: 3px solid var(--accent-color);
+            box-shadow: 0 4px 25px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .main-nav-buttons, .round-nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: #1d0f36;
+            color: #bfa3b0;
+            border: 1px solid #3c1f6e;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(to right, var(--accent-color), #bc264b);
+            color: white;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .view-pane {
+            display: none;
+            flex-grow: 1;
+            flex-direction: column;
+            margin: 15px 0;
+            z-index: 5;
+        }
+
+        .view-pane.active-pane {
+            display: flex;
+        }
+
+        /* MILLIONAIRE SHOW BRANDING LAYOUT */
+        .arena {
+            background: radial-gradient(circle, rgba(26,12,58,0.85) 0%, rgba(9,4,24,0.95) 100%);
+            border-radius: 24px;
+            border: 3px solid #2a1459;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.9), 0 10px 30px rgba(0,0,0,0.7);
+            position: relative;
+            padding: 30px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slide-layout {
+            background: radial-gradient(circle, rgba(26,12,58,0.85) 0%, rgba(9,4,24,0.95) 100%);
+            border-radius: 24px;
+            border: 3px solid #3d1f7c;
+            padding: 40px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-title {
+            font-size: 2.5rem;
+            color: var(--gold-color);
+            text-shadow: 0 0 15px var(--gold-glow);
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .slide-rules-box {
+            max-width: 700px;
+            text-align: left;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            background: rgba(5, 2, 12, 0.7);
+            padding: 25px 35px;
+            border-radius: 15px;
+            border: 1px solid #4a2694;
+            margin-bottom: 30px;
+            color: #d1c5db;
+        }
+
+        /* MILLIONAIRE DIAMOND SHAPE BOXES FOR QUESTIONS AND ANSWERS */
+        .diamond-container {
+            width: 100%;
+            max-width: 950px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .meta-tag {
+            font-size: 1rem;
+            color: var(--gold-color);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: -10px;
+        }
+
+        .hex-box {
+            position: relative;
+            background: linear-gradient(180deg, #140a33 0%, #080317 100%);
+            border: 2px solid #502ea3;
+            box-shadow: 0 0 15px rgba(80,46,163,0.4);
+            padding: 25px 40px;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 600;
+            line-height: 1.4;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+        }
+        .hex-box::before, .hex-box::after {
+            content: ''; position: absolute; top: 50%; width: 20px; height: 2px; background: #502ea3;
+        }
+        .hex-box::before { left: -22px; }
+        .hex-box::after { right: -22px; }
+
+        .hex-box.answer-mode {
+            font-size: 1.4rem;
+            border-color: var(--gold-color);
+            color: var(--gold-color);
+            background: linear-gradient(180deg, #241902 0%, #0d0901 100%);
+            box-shadow: 0 0 20px var(--gold-glow);
+            margin-top: 5px;
+        }
+
+        .blur {
+            filter: blur(14px);
+            opacity: 0.1;
+            user-select: none;
+        }
+
+        /* TIMER GRAPHIC */
+        .timer-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #0d0621;
+            border: 4px solid var(--accent-color);
+            box-shadow: 0 0 20px var(--accent-glow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.8rem;
+            font-weight: bold;
+            font-family: monospace;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        .timer-circle.warning { border-color: var(--red-house); color: var(--red-house); animation: pulse 0.5s infinite alternate; }
+        .timer-circle.frozen { border-color: #33b5e5; color: #33b5e5; }
+
+        @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+        /* CONTROL RACK */
+        .controls {
+            display: flex;
+            gap: 10px;
+            background: #110829;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid #3c1f6e;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 90%;
+            max-width: 900px;
+        }
+
+        .control-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+        .control-btn:active { transform: scale(0.95); }
+
+        .btn-reveal { background: #58a6ff; color: white; }
+        .btn-freeze { background: #33b5e5; color: white; }
+        .btn-reset-time { background: #ffbb33; color: #0d1117; }
+        .btn-answer { background: #af52de; color: white; }
+        .btn-success { background: var(--green-house); color: white; }
+        .btn-partial { background: var(--yellow-house); color: #0d1117; }
+        .btn-danger { background: var(--red-house); color: white; }
+
+        /* MODAL OVERLAY */
+        .modal-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 2, 15, 0.9);
+            backdrop-filter: blur(8px);
+            z-index: 150;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-card {
+            background: #130a29;
+            border: 2px solid var(--gold-color);
+            border-radius: 20px;
+            padding: 30px;
+            width: 400px;
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.2);
+            text-align: center;
+        }
+
+        .modal-select {
+            margin: 20px 0;
+            font-size: 1.1rem;
+            background: #090417;
+            border: 1px solid #502ea3;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        /* ADMIN SETTINGS */
+        .admin-box {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 2px solid #2d1854;
+            padding: 25px;
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        .admin-sidebar {
+            border-right: 1px solid #3c1f6e;
+            padding-right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .admin-sub-btn {
+            background: #140a26;
+            color: #bfa3b0;
+            border: 1px solid #2e1757;
+            padding: 12px;
+            text-align: left;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .admin-sub-btn.active-sub {
+            background: rgba(255, 74, 117, 0.15);
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .admin-content-pane {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .admin-content-pane.active-content { display: flex; }
+
+        textarea, input[type="text"], input[type="number"], select {
+            width: 100%;
+            background: #0a0414;
+            border: 1px solid #3c1f6e;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .q-row-item {
+            background: rgba(15, 8, 31, 0.6);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #331b5c;
+            margin-bottom: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* SCOREBOARD FOOTER */
+        .leaderboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            z-index: 10;
+            margin-top: 10px;
+        }
+
+        .house-card {
+            background: linear-gradient(135deg, #14092b 0%, #090317 100%);
+            padding: 12px;
+            border-radius: 16px;
+            border: 2px solid #2d1659;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .house-card.active-turn { border: 2px solid #ffffff; box-shadow: 0 0 20px rgba(255, 255, 255, 0.4); transform: translateY(-3px); }
+        .house-name { font-size: 1rem; font-weight: bold; margin-bottom: 6px; text-transform: uppercase; }
+        .house-card.red .house-name { color: var(--red-house); }
+        .house-card.blue .house-name { color: var(--blue-house); }
+        .house-card.green .house-name { color: var(--green-house); }
+        .house-card.yellow .house-name { color: var(--yellow-house); }
+
+        .score-bar { background: #0c051a; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 6px; }
+        .score-fill { height: 100%; width: 0%; transition: width 0.5s ease-out; }
+        .red .score-fill { background: var(--red-house); }
+        .blue .score-fill { background: var(--blue-house); }
+        .green .score-fill { background: var(--green-house); }
+        .yellow .score-fill { background: var(--yellow-house); }
+        .score-text { font-size: 1.5rem; font-weight: bold; font-family: monospace; }
+
+        .confetti { position: absolute; width: 8px; height: 8px; top: -10px; z-index: 100; border-radius: 50%; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="bg-overlay"></div>
+
+    <div id="score-modal" class="modal-overlay">
+        <div class="modal-card">
+            <h3 id="modal-title" style="margin: 0; color: var(--gold-color);">Select Buzzing Team</h3>
+            <p id="modal-desc" style="color: #bfa3b0; font-size: 0.9rem; margin: 8px 0 0 0;">Which house triggered the buzzer response?</p>
+            <select id="modal-house-dropdown" class="modal-select"></select>
+            <div class="modal-actions">
+                <button class="control-btn btn-success" onclick="confirmModalScore()">Submit Marks</button>
+                <button class="control-btn btn-danger" onclick="closeScoreModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <h3 style="margin:0; color: var(--accent-color); display: flex; align-items: center; gap: 10px; font-size: 1.3rem;">
+            <span>🩸</span> Menstrual Hygiene Day Quiz Suite
+        </h3>
+        <div class="main-nav-buttons">
+            <button class="nav-btn active" id="nav-btn-game" onclick="showPane('game')">🎮 Presentation Screen</button>
+            <button class="nav-btn" id="nav-btn-admin" onclick="showPane('admin')">⚙️ Admin Control</button>
+        </div>
+    </header>
+
+    <div id="pane-game" class="view-pane active-pane">
+        <div class="round-nav-buttons" style="margin-bottom:10px;">
+            <button class="nav-btn active" id="rb-1" onclick="selectRoundConfig(1)">Round 1: 15-Q Streak</button>
+            <button class="nav-btn" id="rb-2" onclick="selectRoundConfig(2)">Round 2: Rapid Buzzer</button>
+            <button class="nav-btn" id="rb-3" onclick="selectRoundConfig(3)">Round 3: Speak Up</button>
+        </div>
+
+        <div id="stage-container" style="flex-grow:1; display:flex; flex-direction:column;">
+            <div id="view-rules" class="slide-layout">
+                <div class="slide-title" id="rule-slide-title">Round 1: 15-Question Run</div>
+                
+                <div id="group-select-container" style="margin-bottom: 20px; display: block;">
+                    <label style="font-weight: bold; color: var(--gold-color); margin-right: 10px;">Select Questionnaire Group:</label>
+                    <select id="round1-group-select" style="width: 200px; display: inline-block;" onchange="changeR1Group()">
+                        <option value="group1">Group 1 (15 Qs)</option>
+                        <option value="group2">Group 2 (15 Qs)</option>
+                        <option value="group3">Group 3 (15 Qs)</option>
+                        <option value="group4">Group 4 (15 Qs)</option>
+                    </select>
+                </div>
+
+                <div class="slide-rules-box" id="rule-slide-content"></div>
+                <button class="control-btn btn-reveal" style="font-size:1.1rem; padding:12px 35px; border-radius: 25px;" onclick="enterArena()">⚔️ Launch Board</button>
+            </div>
+
+            <div id="view-arena" class="arena" style="display:none;">
+                <div class="timer-circle" id="timer">--</div>
+                
+                <div class="diamond-container">
+                    <div class="meta-tag" id="meta-info">ROUND PHASE ENGINE</div>
+                    <div class="hex-box blur" id="question-text">Click "Reveal Question" to present.</div>
+                    <div class="hex-box answer-mode" id="answer-text" style="display:none;">ANSWER</div>
+                </div>
+
+                <div class="controls">
+                    <button class="control-btn btn-reveal" onclick="revealQuestion()">👁️ Reveal Q</button>
+                    <button class="control-btn btn-freeze" id="btn-freeze" onclick="freezeTimer()" style="display:none;">🛑 Freeze</button>
+                    <button class="control-btn btn-reset-time" id="btn-reset-time" onclick="resetRoundTwoTimer()" style="display:none;">⚡ Reset Time</button>
+                    <button class="control-btn btn-answer" onclick="revealAnswer()">🔑 Reveal Ans</button>
+                    <button class="control-btn btn-reveal" onclick="nextQuestion()">➡️ Next Q</button>
+                    <div id="scoring-separator" style="border-left: 2px solid #3c1f6e; margin: 0 5px;"></div>
+                    <button class="control-btn btn-success" id="btn-correct" onclick="handleScore('correct')">Correct</button>
+                    <button class="control-btn btn-partial" id="btn-audience" onclick="handleScore('audience')">Audience</button>
+                    <button class="control-btn btn-danger" id="btn-wrong" onclick="handleScore('wrong')">Incorrect</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pane-admin" class="view-pane">
+        <div class="admin-box">
+            <div class="admin-sidebar">
+                <button class="admin-sub-btn active-sub" id="asb-q" onclick="showAdminTab('q')">📝 Edit Question Banks</button>
+                <button class="admin-sub-btn" id="asb-r" onclick="showAdminTab('r')">📜 Edit Round Rules</button>
+                <button class="admin-sub-btn" id="asb-d" onclick="showAdminTab('d')">🎨 Theme & Aesthetics</button>
+                <button class="admin-sub-btn" id="asb-s" onclick="showAdminTab('s')">📊 Teams & Core Scores</button>
+            </div>
+
+            <div class="admin-main-stage">
+                <div id="admin-tab-q" class="admin-content-pane active-content">
+                    <h4 style="margin-top:0; color:var(--accent-color);">Question Bank Master Control</h4>
+                    <div style="display:flex; gap:10px; margin-bottom:10px;">
+                        <select id="editor-round-select" onchange="renderEditorQuestions()" style="width:250px;"></select>
+                        <button class="control-btn btn-reveal" onclick="addNewQuestionEmpty()">➕ Append Blank Card</button>
+                    </div>
+                    <div id="editor-questions-list" style="max-height:380px; overflow-y:auto;"></div>
+                </div>
+
+                <div id="admin-tab-r" class="admin-content-pane">
+                    <h4 style="margin-top:0; color:var(--accent-color);">Rule Slideworks Manager</h4>
+                    <div style="display:flex; flex-direction:column; gap:10px;">
+                        <select id="rule-editor-select" onchange="loadRuleEditorText()" style="width:200px;"></select>
+                        <input type="text" id="rule-edit-title">
+                        <textarea id="rule-edit-body" rows="6"></textarea>
+                        <button class="control-btn btn-success" onclick="saveRulesFromEditor()" style="width:150px;">Save Rules</button>
+                    </div>
+                </div>
+
+                <div id="admin-tab-d" class="admin-content-pane">
+                    <h4 style="margin-top:0; color:var(--accent-color);">Studio Customizer</h4>
+                    <input type="text" id="theme-bg-url" placeholder="Paste Background Wallpaper Image Link URL" oninput="applyCustomDesign()">
+                    <input type="range" id="theme-overlay-opacity" min="0" max="100" value="50" oninput="applyCustomDesign()">
+                    <input type="color" id="theme-bg-color" value="#070314" oninput="applyCustomDesign()">
+                    <input type="color" id="theme-accent-color" value="#ff4a75" oninput="applyCustomDesign()">
+                </div>
+
+                <div id="admin-tab-s" class="admin-content-pane">
+                    <h4 style="margin-top:0; color:var(--accent-color);">Team Custom Profiles</h4>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <h5>Label Adjustments</h5>
+                            <input type="text" id="name-edit-red" value="Red House" oninput="saveManualScores()">
+                            <input type="text" id="name-edit-blue" value="Blue House" oninput="saveManualScores()">
+                            <input type="text" id="name-edit-green" value="Green House" oninput="saveManualScores()">
+                            <input type="text" id="name-edit-yellow" value="Yellow House" oninput="saveManualScores()">
+                        </div>
+                        <div>
+                            <h5>Override Points Counter</h5>
+                            <input type="number" id="override-red" onchange="saveManualScores()">
+                            <input type="number" id="override-blue" onchange="saveManualScores()">
+                            <input type="number" id="override-green" onchange="saveManualScores()">
+                            <input type="number" id="override-yellow" onchange="saveManualScores()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="leaderboard">
+        <div class="house-card red active-turn" id="card-red" onclick="selectHouse('red')">
+            <div class="house-name" id="display-name-red">🔴 RED HOUSE</div>
+            <div class="score-bar"><div class="score-fill" id="bar-red"></div></div>
+            <div class="score-text" id="score-red">00</div>
+        </div>
+        <div class="house-card blue" id="card-blue" onclick="selectHouse('blue')">
+            <div class="house-name" id="display-name-blue">🔵 BLUE HOUSE</div>
+            <div class="score-bar"><div class="score-fill" id="bar-blue"></div></div>
+            <div class="score-text" id="score-blue">00</div>
+        </div>
+        <div class="house-card green" id="card-green" onclick="selectHouse('green')">
+            <div class="house-name" id="display-name-green">🟢 GREEN HOUSE</div>
+            <div class="score-bar"><div class="score-fill" id="bar-green"></div></div>
+            <div class="score-text" id="score-green">00</div>
+        </div>
+        <div class="house-card yellow" id="card-yellow" onclick="selectHouse('yellow')">
+            <div class="house-name" id="display-name-yellow">🟡 YELLOW HOUSE</div>
+            <div class="score-bar"><div class="score-fill" id="bar-yellow"></div></div>
+            <div class="score-text" id="score-yellow">00</div>
+        </div>
+    </div>
+
+    <script>
+        const AudioEngine = {
+            ctx: null,
+            init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+            playCorrect() {
+                this.init(); let now = this.ctx.currentTime;
+                let osc1 = this.ctx.createOscillator(), gain = this.ctx.createGain();
+                osc1.type = 'triangle'; osc1.frequency.setValueAtTime(523.25, now); osc1.frequency.setValueAtTime(659.25, now + 0.1); osc1.frequency.setValueAtTime(783.99, now + 0.2); osc1.frequency.setValueAtTime(1046.50, now + 0.3);
+                gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+                osc1.connect(gain); gain.connect(this.ctx.destination); osc1.start(now); osc1.stop(now + 0.6);
+            },
+            playWrong() {
+                this.init(); let now = this.ctx.currentTime;
+                let osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(160, now); osc.frequency.linearRampToValueAtTime(100, now + 0.4);
+                gain.gain.setValueAtTime(0.3, now); gain.gain.linearRampToValueAtTime(0.01, now + 0.4);
+                osc.connect(gain); gain.connect(this.ctx.destination); osc.start(now); osc.stop(now + 0.4);
+            },
+            playBuzzer() {
+                this.init(); let now = this.ctx.currentTime;
+                let osc1 = this.ctx.createOscillator(), gain = this.ctx.createGain();
+                osc1.type = 'square'; osc1.frequency.setValueAtTime(200, now);
+                gain.gain.setValueAtTime(0.3, now); gain.gain.linearRampToValueAtTime(0.01, now + 0.8);
+                osc1.connect(gain); gain.connect(this.ctx.destination); osc1.start(now); osc1.stop(now + 0.8);
+            }
+        };
+
+        let teamNames = { red: "RED HOUSE", blue: "BLUE HOUSE", green: "GREEN HOUSE", yellow: "YELLOW HOUSE" };
+        let currentRound1Group = "group1";
+
+        // COMPLETE DATASET IMPORTED FROM DOCUMENT
+        let dataset = {
+            round1: {
+                group1: [
+                    { category: "ANATOMY", q: "What is the average duration of menstrual bleeding in a healthy cycle?", a: "2-7 days" },
+                    { category: "HYGIENE", q: "What modern, reusable menstrual product is shaped like a bell, made of medical-grade silicone, and collects blood rather than absorbing it?", a: "A menstrual cup." },
+                    { category: "MYTHS VS FACTS", q: "Myth or Fact: Missing a single period is an absolute proof that an individual is pregnant.", a: "Myth. Other causes include high stress, hormonal imbalances, sudden weight loss, illness, or intense athletic training." },
+                    { category: "BIOLOGY", q: "The pituitary gland releases FSH to help mature an egg. What does the acronym 'FSH' stand for?", a: "Follicle-Stimulating Hormone." },
+                    { category: "HYGIENE SCIENCE", q: "Why does using scented body washes or vaginal douches actually increase the risk of getting a yeast infection or bacterial vaginosis?", a: "They wash away the beneficial bacteria and alter the natural acidic pH, allowing harmful germs to overgrow." },
+                    { category: "NUTRITION", q: "Name two healthy, iron-rich foods that a vegetarian student can eat to keep their blood healthy.", a: "Spinach, lentils, beans, tofu, pumpkin seeds, or jaggery." },
+                    { category: "SOCIAL ISSUES", q: "Menstrual Stigma affects school attendance in many countries. Why do you think so?", a: "Lack of awareness and facilities can discourage students from attending school during periods." },
+                    { category: "MYTHS VS FACTS", q: "Myth or Fact: Using a tampon can cause a person to lose their virginity.", a: "Myth. Virginity is a social or personal concept related to sexual activity. A tampon may stretch or tear the hymen, but this is a physical trait, not a loss of virginity." },
+                    { category: "ENDOCRINOLOGY", q: "After ovulation, the empty follicle transforms into the corpus luteum. Which hormone does this new structure primarily produce to maintain the uterine lining?", a: "Progesterone." },
+                    { category: "MEDICAL COMPLICATIONS", q: "If a person uses unwashed, damp rags or old newspapers as makeshift pads, what serious internal medical condition can they develop?", a: "Severe reproductive tract infections (Pelvic Inflammatory Disease)." },
+                    { category: "BIOLOGY", q: "What mineral acts as a natural calcium blocker, helping to relax the smooth muscle walls of the uterus and potentially reducing cramp pain?", a: "Magnesium." },
+                    { category: "GLOBAL AWARENESS", q: "Which organization actively promotes menstrual health awareness globally?", a: "UNICEF" },
+                    { category: "HYGIENE TIMELINE", q: "What is the maximum safe time limit that a menstrual cup can be worn before it must be emptied, washed, and reinserted?", a: "8 hours" },
+                    { category: "AWARENESS DATA", q: "What is the theme for the Menstrual Hygiene Day, 2026?", a: "Together for a period friendly world" },
+                    { category: "ANATOMY", q: "What structural barrier can naturally be present at the opening of the vagina that may stretch or tear during intense physical exercise or product use?", a: "The hymen." }
+                ],
+                group2: [
+                    { category: "GLOBAL CAMPAIGNS", q: "On what exact date is Menstrual Hygiene Day celebrated globally each year to raise awareness and break taboos?", a: "May 28th." },
+                    { category: "HEALTH PATTERNS", q: "Myth or Fact: Tracking your cycle is only useful for people who are trying to plan a pregnancy.", a: "Myth. It allows people to track health patterns, predict mood changes, identify medical irregularities, and prepare for their next cycle." },
+                    { category: "INCLUSION", q: "Why should menstrual hygiene awareness include boys and men?", a: "Reduces stigma and creates a supportive environment." },
+                    { category: "REPRODUCTION", q: "In which specific parts of the female reproductive system does fertilization usually take place when an egg meets sperm?", a: "The Fallopian tubes (or oviducts)." },
+                    { category: "MYTHS VS FACTS", q: "Myth or Fact: Menstrual blood is filled with unique toxins because the body uses the period as a monthly detox system.", a: "Myth. It is completely identical to regular circulatory blood, mixed with healthy cells and mucus from the uterine lining." },
+                    { category: "NUTRITION Counter", q: "Due to regular blood loss, adolescent girls require a higher daily intake of which mineral to prevent chronic fatigue and weakness?", a: "Iron." },
+                    { category: "HYGIENE", q: "Before handling, inserting, or removing any menstrual product, what is the absolute first step required to prevent introducing outside germs into the body?", a: "Washing hands thoroughly with soap and clean water." },
+                    { category: "BIOLOGY TIMELINE", q: "What is the medical term for the very first menstrual period in a person's life, which signals the onset of reproductive capability?", a: "Menarche." },
+                    { category: "SITUATIONAL HEALTH", q: "Why does eating a lot of salty and processed foods right before your period make bloating and breast pain worse?", a: "Too much salt makes your body hold onto extra water. This fluid build-up worsens normal pre-period swelling and discomfort." },
+                    { category: "COMMUNITY ALLYSHIP", q: "How can boys actively help break the awkwardness around periods in middle and high schools?", a: "By not making jokes, treating it as normal science, and being supportive classmates." },
+                    { category: "HYGIENE CRITERIA", q: "When washing reusable cloth pads, why is drying them in a dark, damp room a health hazard compared to drying them in direct sunlight?", a: "Dark, damp spaces promote mold and bacterial growth, whereas sunlight provides UV rays that act as a natural disinfectant." },
+                    { category: "BIOLOGY TERMINOLOGY", q: "What is the biological term for the permanent end of the menstrual cycle, which happens when the ovaries run out of functional eggs?", a: "Menopause." },
+                    { category: "BIOCHEMISTRY", q: "Myth or Fact: Menstrual blood contains a natural enzyme called plasmin that acts as an anticoagulant.", a: "Fact. It prevents the blood from clotting heavily, allowing it to flow out of the uterus smoothly." },
+                    { category: "CLINICAL TIMELINES", q: "While a standard menstrual cycle is said to be 28 days, what is the medically accepted healthy range of days for a normal cycle?", a: "21 to 35 days." },
+                    { category: "OVARIAN PHASES", q: "What are the two primary phases of the ovarian cycle?", a: "The Follicular phase (before egg release) and the Luteal phase (after egg release)." }
+                ],
+                group3: [
+                    { category: "EXERCISE PHYSIOLOGY", q: "Myth or Fact: Doing moderate physical exercise or stretching during your period can reduce the severity of cramps.", a: "Fact. Exercise releases endorphins, which act as the body's natural painkillers and improve blood circulation." },
+                    { category: "ANATOMY", q: "What is the specific name of the cellular lining of the uterus that builds up every month and is shed during menstruation?", a: "Endometrium (or endometrial lining)." },
+                    { category: "PATHOGEN PREVENTION", q: "Anatomically, why is it vital to wipe from front to back after using the toilet?", a: "To prevent bacteria from the digestive tract (like E. coli) from entering the urethra and vagina, which causes UTIs." },
+                    { category: "DIETARY EFFECTS", q: "What chemical compound found in coffee, energy drinks, and tea should be restricted during a period because it constricts blood vessels and can worsen cramps?", a: "Caffeine." },
+                    { category: "AWARENESS SIGNIFICANCE", q: "Why were the numbers 28 and 5 specifically selected to represent the date of Global Menstrual Hygiene Day?", a: "28 represents the average number of days in a menstrual cycle, and 5 represents the average number of days a period lasts." },
+                    { category: "REPRODUCTIVE SCIENCE", q: "Myth or Fact: A person cannot get pregnant if they have unprotected intercourse during their period.", a: "Myth. Sperm can survive inside the reproductive tract for up to 5 days. If a girl has a short cycle, she could ovulate right after her period ends." },
+                    { category: "HYGIENE MANAGEMENT", q: "Why is it vital to change a sanitary pad every 4 to 6 hours even if your flow is very light and the pad isn't full?", a: "Stagnant blood mixed with body heat and moisture creates a breeding ground for harmful bacteria." },
+                    { category: "ENDOCRINOLOGY", q: "During the first half of the menstrual cycle, which hormone is dominant and works to rebuild and thicken the uterine lining?", a: "Estrogen." },
+                    { category: "HEMATOLOGY", q: "What medical condition occurs when a person's red blood cell count or hemoglobin levels drop too low, often caused by heavy menstrual bleeding?", a: "Anemia (Iron-deficiency anemia)." },
+                    { category: "ADVOCACY", q: "What term describes a person who does not experience a period themselves, but actively uses their voice to normalize the topic, provide support, and stop bullying?", a: "An Ally." },
+                    { category: "VAGINAL FLORA", q: "Why should heavily scented soaps, vaginal douches, and intimate sprays be strictly avoided for cleaning the vulva?", a: "They disrupt the natural, protective acidic pH balance and kill healthy bacteria flora." },
+                    { category: "REPRODUCTIVE PATHS", q: "If a pregnancy occurs, the corpus luteum does not break down, and hormone levels stay high. What happens to the monthly period in this scenario?", a: "It stops / does not occur." },
+                    { category: "PHYSIOLOGICAL PATTERNS", q: "Why do menstrual symptoms vary between individuals?", a: "Difference in hormones, genetics, and lifestyle." },
+                    { category: "THERAPEUTIC COMFORT", q: "Why is regular bathing or showering during a period not only safe, but actively recommended for physical comfort?", a: "Warm water relaxes the pelvic muscles, which helps ease uterine cramps while maintaining cleanliness." },
+                    { category: "GLOBAL HEALTH MATTERS", q: "What does 'Period Poverty' mean in global socio-economic discussions?", a: "The lack of access to sanitary products, menstrual hygiene education, and basic private hygiene facilities due to financial constraints." }
+                ],
+                group4: [
+                    { category: "BIOCHEMISTRY ABSORPTION", q: "Why are foods rich in Vitamin C (like citrus fruits) highly recommended to be eaten alongside iron-rich plant foods?", a: "Vitamin C chemically alters plant-based iron (non-heme iron), making it much easier for the intestines to absorb." },
+                    { category: "CELLULAR TIMELINES", q: "At birth, a female's ovaries already contain all the eggs she will ever have. Are these eggs fully mature, or are they immature?", a: "Immature (they stay paused in development until puberty)." },
+                    { category: "TOXICOLOGY", q: "Leaving a highly absorbent tampon or menstrual product inside the body for more than 8 hours increases the risk of what rare but life-threatening bacterial condition?", a: "Toxic Shock Syndrome (TSS)." },
+                    { category: "CULTURAL ANATOMY", q: "Myth or Fact: The historical custom of isolating menstruating individuals arose purely from scientific data regarding health and safety.", a: "Myth. It arose from ancient cultural superstitions and a lack of scientific understanding about basic human anatomy." },
+                    { category: "UN DEVELOPMENT PLANS", q: "Which specific United Nations Sustainable Development Goal (SDG) targets clean water and sanitation, which includes providing private spaces for menstrual health?", a: "SDG 6 (Clean Water and Sanitation)." },
+                    { category: "MUSCLE DYNAMICS", q: "What specific action is the uterine muscle taking to expel the lining, which causes menstrual cramps?", a: "The muscular walls of the uterus contract (squeeze) tightly, temporarily cutting off oxygen to the tissue." },
+                    { category: "SANITATION METHODS", q: "What is the proper way of disposing sanitary pads?", a: "Roll, wrap, and dispose in the bins." },
+                    { category: "DIGESTIVE LINKS", q: "Myth or Fact: Eating sour foods, lemons, or curd during a period can disrupt the flow or cause internal health complications.", a: "Myth. The digestive system and the reproductive system are entirely separate; food choices do not alter menstrual flow." },
+                    { category: "CLINICAL HORMONES", q: "What does the acronym PMS stand for, and what causes these symptoms to occur?", a: "Premenstrual Syndrome; it is caused by the rapid drop in estrogen and progesterone right before a period starts." },
+                    { category: "HUMAN RIGHTS ACTIONS", q: "How does access to menstrual products in schools impact a student's right to education?", a: "Lack of access leads to school absenteeism and missed class time." },
+                    { category: "HORMONAL ACTIONS", q: "What do we call the chemical messengers in the body, like estrogen and progesterone, that travel through the bloodstream to control the menstrual cycle?", a: "Hormones." },
+                    { category: "PLUMBING SANITATION", q: "Why is flushing sanitary pads down the toilet a major sanitation issue for schools, even if the wrapper says it's okay?", a: "They do not disintegrate like toilet paper, causing massive blockages in the plumbing and septic tanks." },
+                    { category: "SLEEP MEDICINE", q: "Myth or Fact: Regular, healthy sleep cycles can actually help regulate the hormones that control your period.", a: "Fact. Lack of sleep alters cortisol (the stress hormone), which can throw off the delicate balance of reproductive hormones." },
+                    { category: "CLINICAL PHASES", q: "What is the medical term for the complete absence of a menstrual period in someone who should normally be menstruating?", a: "Amenorrhea." },
+                    { category: "FACILITY DESIGN POLICY", q: "What does the acronym MHM stand for in international health guidelines regarding school facilities?", a: "Menstrual Hygiene Management." }
+                ]
+            },
+            round2: [
+                { category: "BUZZER SPEED", q: "What is the transition phase called when a child’s body changes and grows into an adult body?", a: "Puberty." },
+                { category: "BUZZER SPEED", q: "True or False: A normal period can last anywhere from 2 to 7 days.", a: "True." },
+                { category: "BUZZER SPEED", q: "What is the name of the fluid-filled sac inside the ovary where an egg grows?", a: "Follicle." },
+                { category: "BUZZER SPEED", q: "True or False: Menstruation is a completely natural biological process that happens involuntarily.", a: "True." },
+                { category: "BUZZER SPEED", q: "What essential nutrient is lost most when a person experiences heavy bleeding during their period?", a: "Iron." },
+                { category: "BUZZER SPEED", q: "True or False: You can wash and reuse standard disposable plastic sanitary pads multiple times.", a: "False. (They must be thrown away after one use)." },
+                { category: "BUZZER SPEED", q: "What is the name of the doctor who specializes in treating the female reproductive system?", a: "Gynecologist." },
+                { category: "BUZZER SPEED", q: "True or False: Hormonal changes during a period can affect a person’s digestive system, causing a temporary upset stomach.", a: "True." },
+                { category: "BUZZER SPEED", q: "What is the biological name for the monthly phase where a mature egg breaks down and the uterine lining prepares to shed because no fertilization happened?", a: "Premenstrual phase" },
+                { category: "BUZZER SPEED", q: "True or False: Drinking regular water helps reduce the physical discomfort of premenstrual bloating.", a: "True." },
+                { category: "BUZZER SPEED", q: "If a student experiences pain so severe that they pass out or miss school every single month, should they see a doctor?", a: "Yes, they should see a doctor." },
+                { category: "BUZZER SPEED", q: "True or False: A reusable menstrual cup can be cleaned and safely used for several years if looked after properly.", a: "True." },
+                { category: "BUZZER SPEED", q: "What is the name for the narrow bottom opening of the uterus that leads into the vagina?", a: "The Cervix." },
+                { category: "BUZZER SPEED", q: "True or False: Period blood is exactly the same as the blood that comes out if you scrape your knee, but it contains some extra tissue cells.", a: "True." },
+                { category: "BUZZER SPEED", q: "If a student tracks their cycle and notes that it routinely changes drastically from 15 days one month to 45 days the next, what clinical term describes this pattern?", a: "Irregular menstruation (or Irregular cycle)." },
+                { category: "BUZZER SPEED", q: "True or False: Stress from heavy school exams or family worries can cause a girl’s period to come late or be missed entirely.", a: "True." },
+                { category: "BUZZER SPEED", q: "What is the extra financial burden called when governments put luxury taxes on necessary items like sanitary pads?", a: "The Pink Tax (or Tampon Tax)." },
+                { category: "BUZZER SPEED", q: "True or False: Boys do not need to learn about menstruation because it does not happen to their bodies.", a: "False. (Learning helps build supportive communities and cuts down on school bullying)." },
+                { category: "BUZZER SPEED", q: "If a student experiences sudden, localized skin irritation, itching, or a painful rash while wearing a specific brand of disposable sanitary pad, what is the most likely cause?", a: "An allergic reaction or contact dermatitis (caused by the synthetic materials, plastics, chemicals, or artificial fragrances used in the pad)." },
+                { category: "BUZZER SPEED", q: "True or False: Keeping a simple log or tracking app of period dates helps you know when to carry an emergency pad in your school bag.", a: "True." }
+            ],
+            round3: [
+                { category: "SPEAK UP CARD 1", q: "Building a Culture of Unapologetic Health Education:\nContext: In many schools worldwide, a quiet culture of secrecy surrounds menstruation. Students frequently hide pads up their sleeves or inside pencil boxes out of fear of social embarrassment.\nTask: Present views on how our school can normalize menstrual health conversations. How can we ensure both boys/girls view this purely as biology?", a: "Evaluation framework: Unyielding on Human Dignity, Biological Authenticity, and Actionable Advocacy Plans." },
+                { category: "SPEAK UP CARD 2", q: "The Right to Learn – Eradicating Period Poverty:\nContext: Studies show that a lack of access to affordable sanitary products and clean, private school facilities forces millions of girls globally to miss multiple school days every single month.\nTask: Argue why access to free menstrual hygiene products and clean sanitation facilities in schools is a matter of basic human rights and economic fairness.", a: "Evaluation framework: Academic Impact Analysis, Structural Equality, Clear Delivery." },
+                { category: "SPEAK UP CARD 3", q: "Fact vs. Folklore – Respectfully Countering Taboos:\nContext: Generations-old traditions place restrictions on menstruating individuals, such as banning them from kitchens or keeping them away from certain foods.\nTask: Explain how your generation can leverage biological facts to dismantle these myths respectfully but unyieldingly.", a: "Evaluation framework: Cultural Empathy, Deep Scientific Assertion, Leadership Stance." }
+            ]
+        };
+
+        let roundRules = {
+            1: { title: "Round 1: 15-Question House Run", body: "1. Select a house team profile slot and a question group block.<br>2. 30 seconds timer provided per question card.<br>3. Correct answers reward +10 points. No negative counters apply." },
+            2: { title: "Round 2: Rapid Buzzer Phase", body: "1. Open question bank pool. Any team can trigger their room buzzer.<br>2. Countdown limit window is strictly 10 seconds.<br>3. Correct answers secure +5 marks; incorrect responses draw -5 penalty marks." },
+            3: { title: "Round 3: Speak Up Commentary", body: "1. Long-form commentary presentation phase.<br>2. Presenters draw a prompt card card.<br>3. 120 seconds maximum presentation window tracking activated." }
+        };
+
+        let currentRound = 1;
+        let questionIndex = 0;
+        let activeHouse = 'red';
+        let scores = { red: 0, blue: 0, green: 0, yellow: 0 };
+        let timerInterval;
+        let isTimerRunning = false;
+        let pendingOutcome = null;
+
+        function showPane(paneName) {
+            document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active-pane'));
+            document.querySelectorAll('.nav-btn').forEach(b => { if(b.id.startsWith('nav-btn-')) b.classList.remove('active'); });
+            document.getElementById(`pane-${paneName}`).classList.add('active-pane');
+            document.getElementById(`nav-btn-${paneName}`).classList.add('active');
+            if(paneName === 'admin') initAdminFields();
+        }
+
+        function showAdminTab(tabName) {
+            document.querySelectorAll('.admin-content-pane').forEach(p => p.classList.remove('active-content'));
+            document.querySelectorAll('.admin-sub-btn').forEach(b => b.classList.remove('active-sub'));
+            document.getElementById(`admin-tab-${tabName}`).classList.add('active-content');
+            document.getElementById(`asb-${tabName}`).classList.add('active-sub');
+        }
+
+        function changeR1Group() {
+            currentRound1Group = document.getElementById('round1-group-select').value;
+            questionIndex = 0;
+        }
+
+        function selectRoundConfig(roundNum) {
+            currentRound = roundNum;
+            questionIndex = 0;
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            document.getElementById('timer').innerText = '--';
+            document.getElementById('timer').className = 'timer-circle';
+
+            document.querySelectorAll('.round-nav-buttons .nav-btn').forEach((b, idx) => {
+                b.classList.toggle('active', idx === (roundNum - 1));
+            });
+
+            document.getElementById('group-select-container').style.display = (roundNum === 1) ? 'block' : 'none';
+
+            if(roundNum === 1) {
+                document.getElementById('btn-freeze').style.display = 'none';
+                document.getElementById('btn-reset-time').style.display = 'none';
+                document.getElementById('scoring-separator').style.display = 'block';
+                document.getElementById('btn-correct').style.display = 'block';
+                document.getElementById('btn-audience').style.display = 'block';
+                document.getElementById('btn-wrong').style.display = 'block';
+                
+                document.getElementById('btn-audience').innerText = "Audience (+5)";
+                document.getElementById('btn-wrong').innerText = "Incorrect (0)";
+                document.getElementById('btn-correct').innerText = "Correct (+10)";
+                selectHouse('red');
+            } else if(roundNum === 2) {
+                document.getElementById('btn-freeze').style.display = 'block';
+                document.getElementById('btn-reset-time').style.display = 'block';
+                document.getElementById('scoring-separator').style.display = 'block';
+                document.getElementById('btn-correct').style.display = 'block';
+                document.getElementById('btn-audience').style.display = 'block';
+                document.getElementById('btn-wrong').style.display = 'block';
+                
+                document.getElementById('btn-audience').innerText = "Audience Rebound (+5)";
+                document.getElementById('btn-wrong').innerText = "Wrong Answer (-5)";
+                document.getElementById('btn-correct').innerText = "Correct (+5)";
+                clearHouseSelection();
+            } else if(roundNum === 3) {
+                document.getElementById('btn-freeze').style.display = 'none';
+                document.getElementById('btn-reset-time').style.display = 'none';
+                document.getElementById('scoring-separator').style.display = 'none';
+                document.getElementById('btn-correct').style.display = 'none';
+                document.getElementById('btn-audience').style.display = 'none';
+                document.getElementById('btn-wrong').style.display = 'none';
+                clearHouseSelection();
+            }
+
+            document.getElementById('view-arena').style.display = 'none';
+            document.getElementById('view-rules').style.display = 'flex';
+            document.getElementById('rule-slide-title').innerText = roundRules[roundNum].title;
+            document.getElementById('rule-slide-content').innerHTML = roundRules[roundNum].body;
+        }
+
+        function enterArena() {
+            document.getElementById('view-rules').style.display = 'none';
+            document.getElementById('view-arena').style.display = 'flex';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            document.getElementById('answer-text').style.display = 'none';
+            document.getElementById('timer').className = 'timer-circle';
+
+            let currentPool = (currentRound === 1) ? dataset.round1[currentRound1Group] : dataset['round' + currentRound];
+
+            if(questionIndex >= currentPool.length) {
+                document.getElementById('question-text').innerText = "🏁 Group/Round pool completed!";
+                document.getElementById('question-text').classList.remove('blur');
+                return;
+            }
+
+            let qData = currentPool[questionIndex];
+            if(currentRound === 1) {
+                let houseLabel = teamNames[activeHouse].toUpperCase();
+                document.getElementById('meta-info').innerText = `Round 1 [${qData.category}] • ${houseLabel} (${currentRound1Group.toUpperCase()}) • Q ${questionIndex + 1}/${currentPool.length}`;
+            } else if(currentRound === 2) {
+                document.getElementById('meta-info').innerText = `Round 2 [${qData.category}] • Buzzer Card ${questionIndex + 1}/${currentPool.length}`;
+            } else {
+                document.getElementById('meta-info').innerText = `Round 3 [${qData.category}] • Prompt ${questionIndex + 1}/${currentPool.length}`;
+            }
+
+            document.getElementById('question-text').innerText = qData.q;
+            document.getElementById('answer-text').innerText = qData.a;
+            document.getElementById('question-text').classList.add('blur');
+        }
+
+        function revealQuestion() {
+            document.getElementById('question-text').classList.remove('blur');
+            if(currentRound === 1) startTimer(30, () => AudioEngine.playBuzzer());
+            else if(currentRound === 2) startTimer(10, () => AudioEngine.playBuzzer());
+            else if(currentRound === 3) startTimer(120, () => AudioEngine.playBuzzer());
+        }
+
+        function freezeTimer() {
+            if (currentRound === 2 && isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                document.getElementById('timer').className = 'timer-circle frozen';
+            }
+        }
+
+        function resetRoundTwoTimer() {
+            if (currentRound === 2) {
+                clearInterval(timerInterval);
+                startTimer(10, () => AudioEngine.playBuzzer());
+            }
+        }
+
+        function revealAnswer() { document.getElementById('answer-text').style.display = 'block'; }
+        
+        function nextQuestion() { 
+            questionIndex++; 
+            loadQuestion(); 
+            clearInterval(timerInterval); 
+            document.getElementById('timer').innerText = '--'; 
+            document.getElementById('timer').className = 'timer-circle'; 
+        }
+
+        function startTimer(seconds, onComplete = null) {
+            clearInterval(timerInterval);
+            let timeLeft = seconds;
+            document.getElementById('timer').innerText = timeLeft;
+            document.getElementById('timer').className = 'timer-circle';
+            isTimerRunning = true;
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').innerText = timeLeft;
+                if(timeLeft <= (currentRound === 2 ? 3 : 10)) document.getElementById('timer').className = 'timer-circle warning';
+                if(timeLeft <= 0) { clearInterval(timerInterval); isTimerRunning = false; if(onComplete) onComplete(); }
+            }, 1000);
+        }
+
+        function selectHouse(color) {
+            if(currentRound === 2 || currentRound === 3) return;
+            activeHouse = color;
+            document.querySelectorAll('.house-card').forEach(c => c.classList.remove('active-turn'));
+            document.getElementById(`card-${color}`).classList.add('active-turn');
+            loadQuestion();
+        }
+
+        function clearHouseSelection() { document.querySelectorAll('.house-card').forEach(c => c.classList.remove('active-turn')); }
+
+        function updateScoreboardUI() {
+            const houses = ['red', 'blue', 'green', 'yellow'];
+            houses.forEach(h => {
+                document.getElementById(`display-name-${h}`).innerText = teamNames[h].toUpperCase();
+                document.getElementById(`score-${h}`).innerText = scores[h].toString().padStart(2, '0');
+                let percentage = Math.max(0, Math.min((scores[h] / 150) * 100, 100));
+                document.getElementById(`bar-${h}`).style.width = percentage + '%';
+            });
+        }
+
+        function handleScore(outcome) {
+            if(currentRound === 3) return;
+            
+            if(currentRound === 1) {
+                if (outcome === 'wrong') AudioEngine.playWrong();
+                if(outcome === 'correct') { scores[activeHouse] += 10; triggerCelebrationEffect(); }
+                if(outcome === 'audience') scores[activeHouse] += 5;
+                updateScoreboardUI();
+                setTimeout(() => { nextQuestion(); }, 400);
+            } else if(currentRound === 2) {
+                pendingOutcome = outcome;
+                openScoreModal(outcome);
+            }
+        }
+
+        function openScoreModal(outcome) {
+            let selectDropdown = document.getElementById('modal-house-dropdown');
+            selectDropdown.innerHTML = '';
+            for(let key in teamNames) {
+                let opt = document.createElement('option');
+                opt.value = key; opt.innerText = teamNames[key];
+                selectDropdown.appendChild(opt);
+            }
+            let labelText = "Correct (+5)";
+            if(outcome === 'wrong') labelText = "Wrong Answer (-5)";
+            if(outcome === 'audience') labelText = "Audience Rebound (+5)";
+            
+            document.getElementById('modal-title').innerText = `Assign: ${labelText}`;
+            document.getElementById('score-modal').style.display = 'flex';
+        }
+
+        function closeScoreModal() {
+            document.getElementById('score-modal').style.display = 'none';
+            pendingOutcome = null;
+        }
+
+        function confirmModalScore() {
+            let matchedColor = document.getElementById('modal-house-dropdown').value;
+            if(matchedColor && pendingOutcome) {
+                if(pendingOutcome === 'correct') { scores[matchedColor] += 5; triggerCelebrationEffect(); }
+                if(pendingOutcome === 'wrong') { scores[matchedColor] -= 5; AudioEngine.playWrong(); }
+                if(pendingOutcome === 'audience') { scores[matchedColor] += 5; triggerCelebrationEffect(); }
+                updateScoreboardUI(); closeScoreModal();
+                setTimeout(() => { nextQuestion(); }, 400);
+            }
+        }
+
+        function triggerCelebrationEffect() {
+            AudioEngine.playCorrect();
+            for (let i = 0; i < 60; i++) {
+                let c = document.createElement('div');
+                c.classList.add('confetti');
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.animationDelay = Math.random() * 1 + 's';
+                c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                const colors = ['#ff4a75', '#ffd700', '#ff4444', '#33b5e5', '#ffffff'];
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                let size = Math.random() * 6 + 6;
+                c.style.width = size + 'px'; c.style.height = size + 'px';
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 3500);
+            }
+        }
+
+        function initAdminFields() {
+            let rSel = document.getElementById('editor-round-select');
+            let ruleSel = document.getElementById('rule-editor-select');
+            if(rSel.options.length === 0) {
+                rSel.add(new Option(`Round 1: Group 1`, "round1-group1"));
+                rSel.add(new Option(`Round 1: Group 2`, "round1-group2"));
+                rSel.add(new Option(`Round 1: Group 3`, "round1-group3"));
+                rSel.add(new Option(`Round 1: Group 4`, "round1-group4"));
+                rSel.add(new Option(`Round 2 Pool`, "round2"));
+                rSel.add(new Option(`Round 3 Pool`, "round3"));
+
+                [1,2,3].forEach(v => ruleSel.add(new Option(`Round ${v} Rules Screen`, v)));
+            }
+            renderEditorQuestions(); loadRuleEditorText();
+            
+            document.getElementById('override-red').value = scores.red;
+            document.getElementById('override-blue').value = scores.blue;
+            document.getElementById('override-green').value = scores.green;
+            document.getElementById('override-yellow').value = scores.yellow;
+
+            document.getElementById('name-edit-red').value = teamNames.red;
+            document.getElementById('name-edit-blue').value = teamNames.blue;
+            document.getElementById('name-edit-green').value = teamNames.green;
+            document.getElementById('name-edit-yellow').value = teamNames.yellow;
+        }
+
+        function renderEditorQuestions() {
+            let val = document.getElementById('editor-round-select').value;
+            let container = document.getElementById('editor-questions-list');
+            container.innerHTML = '';
+            
+            let arr;
+            if(val.startsWith("round1-")) {
+                arr = dataset.round1[val.split("-")[1]];
+            } else {
+                arr = dataset[val];
+            }
+            
+            arr.forEach((item, idx) => {
+                let div = document.createElement('div');
+                div.className = 'q-row-item';
+                div.innerHTML = `
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" value="${item.category || 'GENERAL'}" style="width:140px;" onchange="updateQuestionField('${val}', ${idx}, 'category', this.value)">
+                        <input type="text" value="${item.q}" onchange="updateQuestionField('${val}', ${idx}, 'q', this.value)">
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <input type="text" value="${item.a}" onchange="updateQuestionField('${val}', ${idx}, 'a', this.value)">
+                        <button class="control-btn btn-danger" style="padding: 5px 10px;" onclick="deleteQuestion('${val}', ${idx})">🗑️</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateQuestionField(poolKey, idx, field, val) { 
+            if(poolKey.startsWith("round1-")) dataset.round1[poolKey.split("-")[1]][idx][field] = val;
+            else dataset[poolKey][idx][field] = val;
+        }
+        function deleteQuestion(poolKey, idx) { 
+            if(poolKey.startsWith("round1-")) dataset.round1[poolKey.split("-")[1]].splice(idx, 1);
+            else dataset[poolKey].splice(idx, 1);
+            renderEditorQuestions(); 
+        }
+        function addNewQuestionEmpty() { 
+            let poolKey = document.getElementById('editor-round-select').value; 
+            let target = poolKey.startsWith("round1-") ? dataset.round1[poolKey.split("-")[1]] : dataset[poolKey];
+            target.push({ category: "NEW", q: "Question description text?", a: "Answer reference here." }); 
+            renderEditorQuestions(); 
+        }
+
+        function loadRuleEditorText() {
+            let rNum = document.getElementById('rule-editor-select').value;
+            document.getElementById('rule-edit-title').value = roundRules[rNum].title;
+            document.getElementById('rule-edit-body').value = roundRules[rNum].body;
+        }
+
+        function saveRulesFromEditor() {
+            let rNum = document.getElementById('rule-editor-select').value;
+            roundRules[rNum].title = document.getElementById('rule-edit-title').value;
+            roundRules[rNum].body = document.getElementById('rule-edit-body').value;
+            alert("Rules Updated!");
+        }
+
+        function applyCustomDesign() {
+            let bgUrl = document.getElementById('theme-bg-url').value;
+            let bgColor = document.getElementById('theme-bg-color').value;
+            let accentColor = document.getElementById('theme-accent-color').value;
+            let opacitySlider = document.getElementById('theme-overlay-opacity').value;
+
+            document.getElementById('bg-overlay').style.backgroundColor = `rgba(7, 3, 20, ${opacitySlider / 100})`;
+            document.documentElement.style.setProperty('--bg-color', bgColor);
+            document.documentElement.style.setProperty('--accent-color', accentColor);
+            document.documentElement.style.setProperty('--accent-glow', accentColor + '66');
+
+            if (bgUrl) document.body.style.backgroundImage = `url('${bgUrl}')`;
+        }
+
+        function saveManualScores() {
+            teamNames.red = document.getElementById('name-edit-red').value || "Red House";
+            teamNames.blue = document.getElementById('name-edit-blue').value || "Blue House";
+            teamNames.green = document.getElementById('name-edit-green').value || "Green House";
+            teamNames.yellow = document.getElementById('name-edit-yellow').value || "Yellow House";
+
+            scores.red = parseInt(document.getElementById('override-red').value) || 0;
+            scores.blue = parseInt(document.getElementById('override-blue').value) || 0;
+            scores.green = parseInt(document.getElementById('override-green').value) || 0;
+            scores.yellow = parseInt(document.getElementById('override-yellow').value) || 0;
+            updateScoreboardUI();
+        }
+
+        updateScoreboardUI();
+        selectRoundConfig(1);
+    </script>
+</body>
+</html>
